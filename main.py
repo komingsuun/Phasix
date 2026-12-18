@@ -52,7 +52,7 @@ MASK_THRESHOLD = 0.5
 # ============================================
 # LOAD MODEL
 # ============================================
-MODEL_PATH = "yolo26n-seg.pt"
+MODEL_PATH = "./models/yolo26n-seg.pt"
 print(f"📥 Loading {MODEL_PATH} ...")
 model = YOLO(MODEL_PATH)
 print("✅ Model siap!")
@@ -68,7 +68,6 @@ if not cap.isOpened():
 
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, TARGET_WIDTH)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, TARGET_HEIGHT)
-# cap.set(cv2.CAP_PROP_FPS, 30)
 
 ret, test_frame = cap.read()
 if ret:
@@ -165,7 +164,6 @@ def apply_cloak_gpu(frame_np_bgr, masks_list, bg_tensor):
         # pastikan float32 (YOLO kadang keluar uint8)
         if m.dtype != torch.float32:
             m = m.float()
-        # m: (H',W') di GPU; tambahkan dimensi batch & channel untuk interpolate
         m_up = F.interpolate(
             m[None, None], size=(H, W), mode='bilinear', align_corners=False
         )[0, 0]
@@ -351,8 +349,6 @@ try:
         if results and len(results) > 0:
             result = results[0]
             if result.masks is not None:
-                # result.masks.data : tensor (N, H', W') di GPU
-                # result.boxes.cls  : tensor (N,)
                 cls = result.boxes.cls
                 masks = result.masks.data
                 for i in range(len(cls)):
