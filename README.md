@@ -46,7 +46,7 @@ sudo apt install v4l2loopback-dkms
 
 During first execution application will doing self check if the segmentation model exists, no user action required.  
 
-## How Phaxis Works
+## How Phasix Works
 ```
 # clean for safety
 sudo modprobe -r v4l2loopback
@@ -64,7 +64,8 @@ By running modprobe above you will get 2 video devices _**/dev/video10**_, _**/d
 
 ## Screenshot
 
-<img width="1920" height="1080" alt="Meet - rkd-gtks-ucs - Google Chrome_001" src="https://github.com/user-attachments/assets/af97df33-d792-4b70-8a3d-8f65cddaa471" />
+<img width="1907" height="878" alt="Selection_1485" src="https://github.com/user-attachments/assets/136bf9ae-21c8-4edb-8014-930763a71ac3" />
+
 
 # License
 This project is licensed under the MIT License.
