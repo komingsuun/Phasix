@@ -9,6 +9,7 @@ import pyvirtualcam
 import torch
 import torch.nn.functional as F
 from ultralytics import YOLO
+from core import worker
 
 # torchvision optional, fallback ke konvolusi manual kalau tidak ada
 try:
@@ -39,7 +40,7 @@ last_frame_for_capture = None   # frame mentah (belum di-mirror) untuk capture b
 back_ground = None              # np.ndarray BGR
 bg_status = "default black"
 
-scoreboard_text = "Yautja"
+scoreboard_text = "Phasix"
 scoreboard_position = "top-right"
 scoreboard_bg_alpha = 0.5
 
@@ -360,8 +361,18 @@ try:
         processed_frame = apply_cloak_gpu(frame, masks_list, bg_gpu)
 
         # Scoreboard tetap di CPU
-        processed_frame = draw_scoreboard(
-            processed_frame, scoreboard_text, scoreboard_position, scoreboard_bg_alpha
+        # processed_frame = draw_scoreboard(
+        #     processed_frame, scoreboard_text, scoreboard_position, scoreboard_bg_alpha
+        # )
+
+        processed_frame = worker.burn_in_logo(
+            processed_frame,
+            "assets/logo_square.png",
+            width_ratio=0.15,
+            position="top-left",
+            margin=28,
+            opacity=0.5,
+
         )
 
         # Mirror output (kalau memang perlu). Kalau OBS sudah mirror, bisa dihapus.
