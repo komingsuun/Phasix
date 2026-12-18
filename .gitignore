@@ -227,3 +227,6 @@ __marimo__/
 
 # Yolo
 models/
+
+# Internal use
+background.png
