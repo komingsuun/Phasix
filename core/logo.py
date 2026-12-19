@@ -22,7 +22,7 @@ def burn_in_logo(
     logo_h = int(logo.shape[0] * scale)
 
     logo = cv2.resize(logo, (logo_w, logo_h))
-
+    logo = cv2.flip(logo, 1)
     # Pisahkan RGB dan alpha
     if logo.shape[2] == 4:
         logo_rgb = logo[:, :, :3]
