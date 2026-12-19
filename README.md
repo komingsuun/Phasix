@@ -64,6 +64,9 @@ By running modprobe above you will get 2 video devices _**/dev/video10**_, _**/d
 
 ## Screenshot
 
+<img width="1916" height="984" alt="Selection_1480" src="https://github.com/user-attachments/assets/fce88a91-af98-4c11-9896-9689dfa5995f" />
+
+
 <img width="1907" height="878" alt="Selection_1485" src="https://github.com/user-attachments/assets/136bf9ae-21c8-4edb-8014-930763a71ac3" />
 
 
