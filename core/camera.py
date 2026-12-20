@@ -7,7 +7,8 @@ import pyvirtualcam
 class CameraInput:
     def __init__(self, device: str, width: int, height: int):
         self.device = device
-        self.capture = cv2.VideoCapture(device)
+        self.capture = cv2.VideoCapture(device, cv2.CAP_FFMPEG)
+        self.capture.set(cv2.CAP_PROP_FRAME_WIDTH, width)
 
         if not self.capture.isOpened():
             raise RuntimeError(f"Cannot open input camera: {device}")
