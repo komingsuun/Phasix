@@ -1,5 +1,6 @@
 import cv2
-
+margin_x = 40
+margin_y = 60
 
 def burn_in_logo(
     frame,
@@ -33,12 +34,18 @@ def burn_in_logo(
 
     # Tentukan posisi
     positions = {
-        "top-left": (margin, margin),
-        "top-right": (frame_w - logo_w - margin, margin),
-        "bottom-left": (margin, frame_h - logo_h - margin),
+        "top-left": (margin_x, margin_y),
+        "top-right": (
+            frame_w - logo_w - margin_x,
+            margin_y
+        ),
+        "bottom-left": (
+            margin_x,
+            frame_h - logo_h - margin_y
+        ),
         "bottom-right": (
-            frame_w - logo_w - margin,
-            frame_h - logo_h - margin
+            frame_w - logo_w - margin_x,
+            frame_h - logo_h - margin_y
         )
     }
 
