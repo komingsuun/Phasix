@@ -27,7 +27,7 @@ This will take several minutes so be patient
 pip install -r requirements.txt
 ```
 
-#### Install ffmpeg
+#### ffmpeg
 ```
 sudo apt update
 sudo apt install ffmpeg
@@ -36,7 +36,13 @@ sudo apt install ffmpeg
 ffmpeg -version
 ```
 
-#### Install v4l2loopback
+#### opencv
+```
+For better result please install opencv with gpu support, you can download the source & build it on 
+https://github.com/opencv/opencv
+```
+
+#### v4l2loopback
 ```
 sudo apt update
 sudo apt install v4l2loopback-dkms
@@ -46,7 +52,30 @@ sudo apt install v4l2loopback-dkms
 
 During first execution application will doing self check if the segmentation model exists, no user action required.  
 
-## How Phasix Works
+#### How It Works
+
+Phasix uses YOLO instance segmentation and OpenCV to make human subjects appear transparent in a live camera feed.
+
+##### Processing Flow
+
+1. **Camera Input** – Captures live video frames from the camera.
+2. **YOLO Segmentation** – Detects and generates segmentation masks for human subjects.
+3. **Mask Processing** – Processes the segmentation masks to produce smoother and more natural edges.
+4. **Transparency Effect** – Applies the transparency effect to the detected human subjects.
+5. **Logo Overlay** – Optionally adds a semi-transparent Phasix logo to the video.
+6. **Video Output** – Sends the processed frames to the output stream.
+7. **Screenshot** - Sends echo command to application to renew the background: echo s > /tmp/yolo_control
+
+##### Technology
+
+- Python
+- OpenCV (with CUDA is recommended)
+- PyTorch
+- YOLO (Ultralytics)
+- FFmpeg
+- v4l2loopback
+  
+## Running the App
 ```
 # clean for safety
 sudo modprobe -r v4l2loopback
@@ -62,7 +91,18 @@ By running modprobe above you will get 2 video devices _**/dev/video10**_, _**/d
 * opencv stream frames by frame from yolo26n-seg.pt processed frame to /dev/video11
 * External application (zoom, meet, team) use /dev/video11 as camera device you can select to
 
-## Screenshot
+## Ready
+Before your application working it needs a fresh background image from selected camera, to do that Phasix supports capturing screenshots directly from the live camera feed while running in the background.
+
+To capture the current camera frame, execute:
+
+```bash
+echo s > /tmp/yolo_control
+```
+
+This sends a screenshot command to the running Phasix process. The application captures the current camera frame and saves it as an image, this image will used internally as background your camera. **Remember when your background changed you should do screenshot immediately!** 
+
+## Application Screenshot
 
 <img width="1916" height="984" alt="Selection_1480" src="https://github.com/user-attachments/assets/fce88a91-af98-4c11-9896-9689dfa5995f" />
 
