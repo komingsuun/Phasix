@@ -7,7 +7,7 @@ class Config:
     input_device: str = "/dev/video10"
     output_device: str = "/dev/video11"
     model_path: str = "./models/yolo26n-seg.pt"
-    model_imgsz: int = 512
+    model_imgsz: int = 736
     default_fps: int = 30
     pipe_path: str = "/tmp/yolo_control"
     background_path: str = "background.png"
@@ -25,9 +25,9 @@ class Config:
 
     # Logo
     logo_width_ratio: float = 0.15
-    logo_position: str = "top-left"
+    logo_position: str = "top-right"
     logo_margin: int = 28
-    logo_opacity: float = 0.5
+    logo_opacity: float = 0.8
 
     @property
     def device(self) -> str:
