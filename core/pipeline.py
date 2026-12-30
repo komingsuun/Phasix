@@ -69,7 +69,7 @@ class PhasixPipeline:
     def _handle_commands(self, current_frame):
         for command in self.controller.get_commands():
             if command == "s":
-                print("📸 Mengambil background dari video...")
+                print("📸 Capture background image from active video...")
                 self.background.capture(current_frame)
             elif command == "q":
                 print("🛑 Quit signal")
