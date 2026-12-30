@@ -7,7 +7,7 @@ class Config:
     input_device: str = "/dev/video10"
     output_device: str = "/dev/video11"
     model_path: str = "./models/yolo26n-seg.pt"
-    model_imgsz: int = 736
+    model_imgsz: int = 768
     default_fps: int = 30
     pipe_path: str = "/tmp/yolo_control"
     background_path: str = "background.png"
