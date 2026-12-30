@@ -86,7 +86,7 @@ class CloakProcessor:
         results = self.model(
             frame,
             imgsz=self.config.model_imgsz,
-            half=False,
+            quantize=32,
             conf=self.config.confidence,
             iou=self.config.iou,
             verbose=False,
